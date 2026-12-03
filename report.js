@@ -5,6 +5,9 @@
      3) Laporan LKP bulanan                   -> lkpRep() / lkpLoad() / lkpHtml()   (menu Laporan LKP > Bulanan)
      4) Rekap tren LKP tahunan                -> rekapHTML()                         (menu Laporan LKP > Rekap tahunan)
 
+   v3.1: (a) header semua report kini TERANG (kop surat putih, garis aksen di kiri mengikuti warna keparahan / keputusan);
+         (b) Rekap tahunan menyertakan foto temuan pertama tiap LKP (kolom Foto di tabel lampiran).
+
    PEMASANGAN: file ini berdiri sendiri (dibungkus IIFE), tidak membuat nama global baru selain fungsi yang di-ekspor di akhir file.
    Cukup muat file ini lewat tag script (src="report.js") SETELAH script utama di index.html, tepat sebelum penutup body.
    Fungsi lama di index.html (rpt, rpt0, lkpRep, lkpLoad, lkpHtml) otomatis tertimpa; blok lama itu boleh dihapus kapan saja.
@@ -37,28 +40,28 @@ body{background:#dfe5f2;font:10.5px/1.45 'IBM Plex Sans','Inter','Segoe UI',Aria
 .pg{position:relative;width:100%;max-width:210mm;min-height:297mm;margin:0 auto 14px;background:#fff;padding:9mm 11mm 8mm;display:flex;flex-direction:column;box-shadow:0 12px 44px rgba(10,17,40,.2)}
 .s-crit{--sev:#dc3c3d}.s-maj{--sev:#e8590c}.s-min{--sev:#2f6fd6}.s-ok{--sev:#0b8a5f}.s-wait{--sev:#c76a00}.s-na{--sev:#2f5bff}
 svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.14em;flex:none}
-/* ---- hero ---- */
-.hero{position:relative;overflow:hidden;border-radius:18px;padding:13px 16px 15px;color:#fff;background:radial-gradient(70% 150% at 100% 0,color-mix(in srgb,var(--sev) 70%,transparent),transparent 64%),radial-gradient(60% 120% at 0 120%,rgba(47,91,255,.35),transparent 60%),linear-gradient(140deg,#060c1f,#0f1b40 62%,#172a5c)}
-.hero:before{content:'';position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.22) 1px,transparent 1.4px);background-size:12px 12px;-webkit-mask-image:linear-gradient(115deg,#000 0,transparent 62%);mask-image:linear-gradient(115deg,#000 0,transparent 62%)}
+/* ---- hero (terang): kop surat putih, garis aksen di kiri mengikuti warna keparahan / keputusan ---- */
+.hero{position:relative;overflow:hidden;border-radius:16px;padding:12px 18px 13px 24px;color:var(--ink);background:linear-gradient(180deg,#fff,#f7f9fd);border:1px solid var(--line)}
+.hero:before{content:'';position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--sev)}
 .hero>*{position:relative;z-index:1}
-.hr-t{display:flex;align-items:center;gap:10px}
-.lg{background:#fff;border-radius:10px;padding:4px 8px;display:grid;place-items:center}.lg img{height:24px;display:block}
-.co b{display:block;font-size:12.5px;font-weight:700;letter-spacing:.005em}.co span{display:block;font:500 7.5px/1.3 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#9fb0dc;margin-top:2px}
-.pill{margin-left:auto;display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.1);border-radius:20px;padding:3px 12px;font-weight:600;font-size:10px;white-space:nowrap}
-.hr-m{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:end;margin-top:15px}
-.eyebrow{display:inline-flex;align-items:center;gap:7px;font:600 8px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#b9c8f0}
-.eyebrow:before{content:'';width:7px;height:7px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 3px rgba(74,222,128,.22)}
-.hero h1{margin-top:7px;font-size:25px;line-height:1.1;font-weight:700;letter-spacing:-.015em}.hero h1.mono{font-size:26px;letter-spacing:-.025em;font-weight:600}
-.hero .sub{margin-top:5px;color:#b9c6ea;font-size:10.5px}.hero .sub b{color:#fff;font-weight:600}
-.hero .ds{margin-top:9px;font-size:12px;line-height:1.45;font-weight:500;max-width:122mm;color:#eaf0ff}
+.hr-t{display:flex;align-items:center;gap:11px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.lg{display:block}.lg img{height:27px;display:block}
+.co b{display:block;font-size:12.5px;font-weight:700;letter-spacing:.005em;color:var(--ink)}.co span{display:block;font:500 7.5px/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-top:2px}
+.pill{margin-left:auto;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;color:var(--ink2);border-radius:20px;padding:3px 12px;font-weight:600;font-size:10px;white-space:nowrap}
+.hr-m{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:end;margin-top:11px}
+.eyebrow{display:inline-flex;align-items:center;gap:7px;font:600 8px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:color-mix(in srgb,var(--sev) 70%,var(--ink))}
+.eyebrow:before{content:'';width:6px;height:6px;border-radius:50%;background:var(--sev)}
+.hero h1{margin-top:7px;font-size:25px;line-height:1.1;font-weight:700;letter-spacing:-.015em;color:var(--ink)}.hero h1.mono{font-size:26px;letter-spacing:-.025em;font-weight:600}
+.hero .sub{margin-top:5px;color:var(--mut);font-size:10.5px}.hero .sub b{color:var(--ink);font-weight:600}
+.hero .ds{margin-top:9px;font-size:12px;line-height:1.45;font-weight:500;max-width:122mm;color:var(--ink2)}
 .hr-r{display:grid;gap:8px;justify-items:end}
-.bcw{background:#fff;color:var(--ink);border-radius:10px;padding:5px 9px 3px;text-align:center}.bcw svg{height:25px;width:auto;max-width:140px;display:block;margin:0 auto}.bcw small{display:block;font:600 7px/1.6 var(--mono);letter-spacing:.06em}
-.vb{min-width:104px;padding:9px 14px;border-radius:13px;background:var(--sev);text-align:center;box-shadow:0 0 0 4px rgba(255,255,255,.14),0 10px 24px -8px var(--sev)}
-.vb b{display:block;font-size:17px;line-height:1.1;font-weight:700;letter-spacing:.02em}.vb small{display:block;font:600 7.5px/1.3 var(--mono);opacity:.95;margin-top:4px;text-transform:uppercase;letter-spacing:.12em}
+.bcw{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:5px 9px 3px;text-align:center}.bcw svg{height:25px;width:auto;max-width:140px;display:block;margin:0 auto}.bcw small{display:block;font:600 7px/1.6 var(--mono);letter-spacing:.06em}
+.vb{min-width:104px;padding:8px 14px 9px;border-radius:12px;text-align:center;color:color-mix(in srgb,var(--sev) 80%,#0a1128);background:color-mix(in srgb,var(--sev) 9%,#fff);border:1px solid color-mix(in srgb,var(--sev) 40%,#fff)}
+.vb b{display:block;font-size:17px;line-height:1.1;font-weight:700;letter-spacing:.01em}.vb small{display:block;font:600 7.5px/1.3 var(--mono);color:var(--mut);margin-top:4px;text-transform:uppercase;letter-spacing:.12em}
 .ch{font-style:normal;display:inline-flex;align-items:center;gap:5px;padding:1px 9px;border-radius:20px;font-weight:600;font-size:9.5px;line-height:1.55;white-space:nowrap}
 .g{background:#dff6ec;color:#0b7a53}.rd{background:#ffe3ea;color:#b3123f}.am{background:#fff0d6;color:#a35a00}.bl2{background:#e4eaff;color:#2446c4}.nn{background:#eef1f7;color:#5a6685}
 .chs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.hero .ch{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.22)}.hero .ch:before{content:'';width:6px;height:6px;border-radius:50%;background:#9fb0d8}.hero .ch.g:before{background:#34d399}.hero .ch.rd:before{background:#fb7185}.hero .ch.am:before{background:#fbbf24}.hero .ch.bl2:before{background:#7aa2ff}
+.hero .ch{box-shadow:inset 0 0 0 1px color-mix(in srgb,currentColor 20%,transparent)}.hero .ch:before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.75}
 /* ---- siklus dokumen ---- */
 .stp{display:grid;grid-template-columns:repeat(4,1fr);margin:13px 2px 0}.stp.s3{grid-template-columns:repeat(3,1fr)}
 .st{position:relative;padding:24px 8px 0 0;min-width:0}
@@ -120,6 +123,9 @@ svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 /* ---- tabel ---- */
 table.lt{width:100%;border-collapse:collapse;font-size:9.5px;margin-top:2px}.lt th{text-align:left;font:600 7.5px/1.3 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--mut);padding:6px 6px;border-bottom:1.5px solid var(--ink)}.lt td{padding:5px 6px;border-bottom:1px solid var(--line2);vertical-align:top}.lt thead{display:table-header-group}.lt tr{break-inside:avoid}.lt td b.mono{font-weight:600;font-size:9px;white-space:nowrap}.lt td,.lt th{white-space:nowrap}.lt td:nth-child(7),.lt td:nth-child(8){white-space:normal}
 table.lt.sm td,table.lt.sm th{padding:4px 6px}.lt .r{text-align:right}
+.lt.wp td{vertical-align:middle}.lt td.wr{white-space:normal}
+.lt td.pt{width:27mm;padding:3px 6px}.lt .pt img,.lt .pt i{display:block;width:24mm;height:16mm;border-radius:6px}.lt .pt img{object-fit:cover;border:1px solid var(--line)}
+.lt .pt i{display:grid;place-items:center;border:1px dashed var(--line);background:var(--soft);color:var(--mut2);font:normal 8px/1.2 var(--mono)}
 .emp{border:1px dashed var(--line);border-radius:14px;padding:44px 12px;text-align:center;color:var(--mut);margin-top:14px;background:var(--soft)}
 /* ---- daftar LKP (laporan bulanan) ---- */
 .pgh{display:flex;align-items:center;gap:10px;padding-bottom:8px;border-bottom:1px solid var(--line)}.pgh img{height:24px}.pgh b{font-size:11.5px}.pgh small{display:block;color:var(--mut);font-size:9px}.pgh .pill{border-color:var(--line);background:var(--soft);color:var(--ink2)}
@@ -200,7 +206,7 @@ table.lt.sm td,table.lt.sm th{padding:4px 6px}.lt .r{text-align:right}
     rHdr = (ttl, sub, pill) => `<div class="pgh"><img src="${LOGO}" alt=""><div><b>${esc(ttl)}</b><small>${esc(sub)}</small></div>${pill ? `<span class="pill">${esc(pill)}</span>` : ''}</div>`,
     rSec = (n, t, ico, body) => `<div class="sec"><h3><span class="n">${n}</span>${esc(t)}${ico ? ic(ico) : ''}</h3>${body}</div>`;
 
-  /* hero gelap: logo + perusahaan + (pill) · eyebrow + judul + deskripsi + chip · barcode + lencana (keparahan / keputusan) */
+  /* hero terang: logo + perusahaan + (pill) · eyebrow + judul + deskripsi + chip · barcode + lencana (keparahan / keputusan) */
   const rCv = o => `<header class="hero"><div class="hr-t"><div class="lg"><img src="${LOGO}" alt=""></div><div class="co"><b>${esc(S.co)}</b><span>${esc(o.kind)}</span></div>${o.pill ? `<span class="pill">${esc(o.pill)}</span>` : ''}</div>
 <div class="hr-m"><div><span class="eyebrow">${esc(o.eye || 'Dokumen sistem')}</span><h1${o.mono ? ' class="mono"' : ''}>${esc(o.h1)}</h1>${o.sub ? `<div class="sub">${o.sub}</div>` : ''}${o.ds ? `<p class="ds">${esc(o.ds)}</p>` : ''}${o.chs ? `<div class="chs">${o.chs}</div>` : ''}</div>${o.bc || o.vb ? `<div class="hr-r">${o.bc ? `<div class="bcw">${bcSVG(o.bc)}<small>${esc(o.bc)}</small></div>` : ''}${o.vb ? `<div class="vb"><b>${esc(o.vb[0])}</b><small>${esc(o.vb[1])}</small></div>` : ''}</div>` : ''}</div></header>`,
     // siklus dokumen: d = selesai, x = ditolak, kosong = belum; langkah kosong pertama jadi "sedang berjalan"
@@ -370,6 +376,12 @@ ${rFt(id, vn)}`;
     $('#lpx').onclick = () => { const w = $('#lpf').contentWindow; w.focus(); w.print() };
     setM(LK.m); lkpLoad(1)
   }
+  // muat foto pertama tiap LKP yang punya foto (nf > 0) ke cache LK.ph[No_NCR], w permintaan paralel; berhenti bila pengguna sudah pindah tampilan (n berubah)
+  async function loadPh(rows, n, s, w) {
+    const todo = rows.filter(r => +r.nf > 0 && !(r.id in LK.ph)); let i = 0, d = 0;
+    const run = async () => { while (i < todo.length && n === lkpLoad.n) { const r = todo[i++]; try { LK.ph[r.id] = ((await api('foto', { m: 'ncr', id: r.id })).fotos || [])[0] || '' } catch (e) { } s.textContent = 'Memuat foto ' + (++d) + '/' + todo.length + '…' } };
+    await Promise.all(Array.from({ length: Math.min(w, todo.length) }, run))
+  }
   async function lkpLoad(first) {
     const s = $('#lps'), n = lkpLoad.n = (lkpLoad.n || 0) + 1; if (!s) return;
     $('#lpx').disabled = true; s.textContent = 'Memuat data NCR…';
@@ -382,15 +394,15 @@ ${rFt(id, vn)}`;
         yl.innerHTML = ys.map(y => `<option>${y}</option>`).join(''); yl.value = has(cy) ? cy : (ys.find(has) || cy)
       }
       if (LK.m === 'y') {
-        const y = +yl.value; if (n !== lkpLoad.n) return;
-        $('#lpf').srcdoc = rekapHTML(D, y); s.textContent = 'Rekap tren LKP tahun ' + y + ' · ' + all.filter(x => +x.tgl.slice(0, 4) === y).length + ' LKP · pratinjau di bawah'; $('#lpx').disabled = false; return
+        const y = +yl.value, ry = all.filter(x => +x.tgl.slice(0, 4) === y);
+        await loadPh(ry, n, s, 6); if (n !== lkpLoad.n) return; // foto ikut dimuat; hasilnya di-cache, jadi membuka rekap yang sama lagi langsung tampil
+        $('#lpf').srcdoc = rekapHTML(D, y, LK.ph); s.textContent = 'Rekap tren LKP tahun ' + y + ' · ' + ry.length + ' LKP · ' + ry.filter(x => LK.ph[x.id]).length + ' foto · pratinjau di bawah'; $('#lpx').disabled = false; return
       }
       const el = $('#lpm'); let p = el.value;
       if (first && all.length && !all.some(x => x.tgl.slice(0, 7) === p)) { p = all.map(x => x.tgl.slice(0, 7)).sort().pop(); el.value = p }
       if (!el.value) { s.textContent = 'Pilih periode.'; return }
-      const rows = all.filter(x => x.tgl.slice(0, 7) === p).sort((a, b) => a.tgl.localeCompare(b.tgl) || a.rn - b.rn); let i = 0;
-      const run = async () => { while (i < rows.length && n === lkpLoad.n) { const r = rows[i++]; if (!(+r.nf > 0)) { r.ph = ''; continue } if (r.id in LK.ph) r.ph = LK.ph[r.id]; else try { r.ph = LK.ph[r.id] = ((await api('foto', { m: 'ncr', id: r.id })).fotos || [])[0] || '' } catch (e) { r.ph = '' } s.textContent = 'Memuat foto ' + i + '/' + rows.length + '…' } };
-      await Promise.all([run(), run(), run(), run()]); if (n !== lkpLoad.n) return;
+      const rows = all.filter(x => x.tgl.slice(0, 7) === p).sort((a, b) => a.tgl.localeCompare(b.tgl) || a.rn - b.rn);
+      await loadPh(rows, n, s, 4); if (n !== lkpLoad.n) return; rows.forEach(r => { r.ph = LK.ph[r.id] || '' });
       $('#lpf').srcdoc = lkpHtml(p, rows, D); s.textContent = rows.length + ' NCR pada periode ini · pratinjau di bawah'; $('#lpx').disabled = false
     } catch (e) { s.textContent = e.message }
   }
@@ -424,7 +436,8 @@ ${rSumSg(doc)}${rFt(doc, [], '1 / ' + np)}</section>`;
   }
 
   /* ====================================== 4) REKAP TREN LKP TAHUNAN ====================================== */
-  function rekapHTML(D, year) {
+  function rekapHTML(D, year, ph) {
+    ph = ph || LK.ph || {}; // peta No_NCR -> foto pertama (base64); diisi lkpLoad() sebelum report dibuat
     const H = D.headers, all = D.rows.map(r => rRec(r, H)).filter(x => x.id && rD(x.tgl) != null), today = rD(nowJ()), doc = 'LKP-THN-' + year, ttl = 'Rekap tren LKP tahun ' + year,
       cats = rCats(all.filter(x => x.tgl.slice(0, 4) === String(year))), ci = k => cats.findIndex(c => c.k === k), Y = rMonths(all, year, cats), A = Y.A.sort((a, b) => a.tgl < b.tgl ? -1 : a.tgl > b.tgl ? 1 : a.id < b.id ? -1 : 1), mo = Y.mo, cutoff = Y.cutoff,
       st = rStat(A, today), tot = st.tot, pk = mo.reduce((b, x, i) => x.tot > mo[b].tot ? i : b, 0),
@@ -437,8 +450,9 @@ ${rSumSg(doc)}${rFt(doc, [], '1 / ' + np)}</section>`;
         topC ? `Jenis dominan: <b>${esc(topC[0].replace(/ Defect$/, ''))}</b> (${topC[1]} LKP, ${rPct(topC[1], tot)}%)${topS ? '; paling sering ditemukan pada tahap <b>' + esc(topS[0]) + '</b> (' + topS[1] + ')' : ''}.` : '',
         `${st.cl} LKP selesai (${rPct(st.cl, tot)}%)${st.avg == null ? '' : ', rata-rata penyelesaian <b>' + rN1(st.avg) + ' hari</b>'}${st.onp == null ? '' : ', ' + st.onp + '% tepat waktu'}; ${st.op ? '<b>' + st.op + '</b> masih terbuka' + (st.lt ? ' (' + st.lt + ' terlambat)' : '') : 'tidak ada yang tersisa terbuka'}.`
       ].filter(Boolean) : [],
-      PER = 20, np = tot ? 1 + Math.ceil(tot / PER) : 1,
-      row = (x, i) => { const c = rClosed(x.st), dd = c ? rDays(rD(x.tgl), rD(x.t2)) : rDays(rD(x.tgl), today), sk = rSev(x.sev), k = Math.max(0, ci(rCat(x))); return `<tr><td>${i + 1}</td><td><b class="mono">${esc(x.id)}</b></td><td>${esc(rFl(x.tgl))}</td><td>${esc(x.sn)}</td><td><i style="display:inline-block;width:7px;height:7px;border-radius:2px;background:${cats[k] ? cats[k].c : CATN};margin-right:5px"></i>${esc(cats[k] ? cats[k].s : rCat(x))}</td><td>${x.sev ? rSvCh(x.sev, sk) : '—'}</td><td>${esc(x.by || 'Belum tercatat')}</td><td>${esc(x.pic || '—')}</td><td>${rCh(x.st || '—', rStC(x))}</td><td>${dd == null ? '—' : dd + ' hr' + (c ? '' : ' *')}</td></tr>` },
+      // bila ada foto, tiap baris lebih tinggi -> baris per halaman dikurangi agar tabel tetap muat satu halaman A4
+      wp = A.some(x => ph[x.id]), nph = A.filter(x => ph[x.id]).length, PER = wp ? 12 : 20, np = tot ? 1 + Math.ceil(tot / PER) : 1,
+      row = (x, i) => { const c = rClosed(x.st), dd = c ? rDays(rD(x.tgl), rD(x.t2)) : rDays(rD(x.tgl), today), sk = rSev(x.sev), k = Math.max(0, ci(rCat(x))); return `<tr><td>${i + 1}</td>${wp ? `<td class="pt">${ph[x.id] ? `<img src="${fsrc(ph[x.id])}" alt="Foto ${esc(x.id)}">` : '<i>Tanpa foto</i>'}</td>` : ''}<td><b class="mono">${esc(x.id)}</b></td><td>${esc(rFl(x.tgl))}</td><td>${esc(x.sn)}</td><td><i style="display:inline-block;width:7px;height:7px;border-radius:2px;background:${cats[k] ? cats[k].c : CATN};margin-right:5px"></i>${esc(cats[k] ? cats[k].s : rCat(x))}</td><td>${x.sev ? rSvCh(x.sev, sk) : '—'}</td><td class="wr">${esc(x.by || 'Belum tercatat')}</td><td class="wr">${esc(x.pic || '—')}</td><td>${rCh(x.st || '—', rStC(x))}</td><td>${dd == null ? '—' : dd + ' hr' + (c ? '' : ' *')}</td></tr>` },
       page1 = `<section class="pg s-na">${rCv({ kind: 'Rekap tren LKP · Ketidaksesuaian Produk', eye: 'Laporan periodik · tahunan', pill: 'Tahun ' + year, h1: ttl, sub: esc(doc) + ' · sumber modul NCR · ' + tot + ' dokumen · data per ' + esc(now()) })}
 ${tot ? `<div class="kp" style="--n:5"><div style="--c:#2f5bff"><small>Total LKP</small><b>${tot}</b><em>dilaporkan tahun ${year}</em></div><div style="--c:#0b8a5f"><small>Selesai</small><b>${st.cl}</b><em>${rPct(st.cl, tot)}% dari total</em></div><div style="--c:#c76a00"><small>Masih terbuka</small><b>${st.op}</b><em>${st.lt} terlambat</em></div><div style="--c:#6a4ce2"><small>Rata-rata selesai</small><b>${st.avg == null ? '—' : rN1(st.avg)}${st.avg == null ? '' : '<u>hari</u>'}</b><em>${st.onp == null ? '' : st.onp + '% tepat waktu'}</em></div><div style="--c:#12a594"><small>Bulan puncak</small><b>${BLS[pk]}</b><em>${mo[pk].tot} LKP</em></div></div>
 <div class="card" style="margin-top:10px"><h4>Tren bulanan LKP ${year}<em>${sv.map(([k, v]) => k + ' ' + v).join(' · ')}</em></h4>${rLegend(cats, mo, A)}<div class="chart">${trendSVG(mo, cats, year, cutoff)}</div></div>
@@ -447,7 +461,7 @@ ${tot ? `<div class="kp" style="--n:5"><div style="--c:#2f5bff"><small>Total LKP
         : `<div class="emp">Belum ada LKP / NCR pada tahun ${year}.</div>`}
 ${rSumSg(doc)}${rFt(doc, [], '1 / ' + np)}</section>`;
     let pg = page1;
-    if (tot) for (let n = 0; n < np - 1; n++) pg += `<section class="pg s-na">${rHdr(ttl, 'Lampiran · rincian LKP', 'Tahun ' + year)}<div class="sec" style="margin-top:10px"><table class="lt"><thead><tr><th>No</th><th>No. NCR</th><th>Tanggal</th><th>Serial</th><th>Jenis</th><th>Tingkat</th><th>Dilaporkan oleh</th><th>PIC Produksi</th><th>Status</th><th>Durasi</th></tr></thead><tbody>${A.slice(n * PER, n * PER + PER).map((x, i) => row(x, n * PER + i)).join('')}</tbody></table>${n === np - 2 ? '<p class="em0" style="margin-top:6px">* durasi berjalan (LKP belum selesai) · durasi selesai = tanggal temuan sampai tanggal selesai aktual</p>' : ''}</div><div style="margin-top:auto">${rFt(doc, [], (n + 2) + ' / ' + np)}</div></section>`;
+    if (tot) for (let n = 0; n < np - 1; n++) pg += `<section class="pg s-na">${rHdr(ttl, 'Lampiran · rincian LKP', 'Tahun ' + year)}<div class="sec" style="margin-top:10px"><table class="lt${wp ? ' wp' : ''}"><thead><tr><th>No</th>${wp ? '<th>Foto</th>' : ''}<th>No. NCR</th><th>Tanggal</th><th>Serial</th><th>Jenis</th><th>Tingkat</th><th>Dilaporkan oleh</th><th>PIC Produksi</th><th>Status</th><th>Durasi</th></tr></thead><tbody>${A.slice(n * PER, n * PER + PER).map((x, i) => row(x, n * PER + i)).join('')}</tbody></table>${n === np - 2 ? '<p class="em0" style="margin-top:6px">* durasi berjalan (LKP belum selesai) · durasi selesai = tanggal temuan sampai tanggal selesai aktual' + (wp ? ' · foto = foto temuan pertama (' + nph + ' dari ' + tot + ' LKP berfoto)' : '') + '</p>' : ''}</div><div style="margin-top:auto">${rFt(doc, [], (n + 2) + ' / ' + np)}</div></section>`;
     return rDoc(ttl, '', pg, 1)
   }
 
