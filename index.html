@@ -154,6 +154,14 @@ h1,h2,h3{letter-spacing:-.01em}
 .qm .ql{display:block;font-weight:700;font-size:12px;color:var(--p);overflow-wrap:anywhere;text-decoration:none}.qm .ql:hover{text-decoration:underline}
 .qm .fa{justify-content:center;flex-wrap:wrap}
 @media(max-width:700px){#qcb{padding:8px 11px}}
+/* keterangan status toolbar Laporan LKP */
+.lps{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;min-height:30px;font-size:12.5px;font-weight:600;color:var(--mut)}
+.lps .lpc{display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:999px;background:rgba(59,108,255,.09);color:var(--p);font-size:12px;font-weight:600;white-space:nowrap}
+.lps .lpc b{font-weight:800;font-variant-numeric:tabular-nums}
+.lps.ld:before{content:'';width:12px;height:12px;border-radius:50%;border:2px solid #c9d6ff;border-top-color:var(--p);animation:lpsp .7s linear infinite}
+.lps.er{color:var(--r)}
+@keyframes lpsp{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.lps.ld:before{animation:none}}
 
 /* === LIQUID GLASS === */
 :root{--gls:0 12px 36px rgba(40,60,130,.15),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.3)}
@@ -198,7 +206,7 @@ tbody tr:hover{background:rgba(255,255,255,.55)}
 .fa{flex-wrap:wrap}.fa .btn{flex:1 1 auto}
 #ts{left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom))}
 }
-@media(max-width:600px){.ms,.gb .rl{display:none}.gb{padding:5px 9px}.lc{padding:26px 20px}}
+@media(max-width:600px){.ms,.qcm,.gb .rl{display:none}.gb{padding:5px 9px}.lc{padding:26px 20px}}
 @media(max-height:640px){#lg{place-items:start center;overflow:auto;padding:16px 0}}
 /* ikon refresh (SVG) + report inspeksi */
 #rf .ri{display:inline-flex;vertical-align:middle;color:var(--p)}#rf .ri svg{width:18px;height:18px;display:block;transform-origin:50% 50%;transition:transform .35s}
@@ -331,7 +339,7 @@ form.md>.fa{position:sticky;bottom:0;margin:18px -24px -24px;padding:12px 24px;b
 <div id="ld" class="on"><div class="lk"><div class="lr"><svg viewBox="0 0 120 120"><circle class="t" cx="60" cy="60" r="52"/><circle class="a" cx="60" cy="60" r="52"/></svg><img class="lic" alt=""></div><b>ERP QUALITY CONTROL</b><p id="lm">Menyiapkan portal</p><div class="pb"><s></s></div></div></div>
 <!-- APP -->
 <div id="app" hidden><aside id="sb"><button class="sx" id="sx" type="button" aria-label="Tutup menu">✕</button><div class="brand"><div><img class="lgo" alt="Murinda" style="width:176px"><b id="cn" style="display:block;margin-top:4px"></b></div></div><input id="ms" class="ms" placeholder="🔎 Cari menu…" autocomplete="off"><nav id="nv"></nav></aside>
-<main><header class="top"><button class="tg" id="mb" title="Sembunyikan / tampilkan menu" aria-label="Menu"><i></i><i></i><i></i></button><h2 id="tt"></h2><span class="gb" id="gb" hidden>👁️<span class="rl"> Hanya lihat</span></span><div class="ta"><div class="rfw"><small id="rfs"></small><button class="btn gh" id="rf" title="Segarkan semua data (otomatis tiap 30 menit)"><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.5-4.2L3 9"/><path d="M3 4v5h5"/><path d="M4 13a8 8 0 0 0 14.5 4.2L21 15"/><path d="M21 20v-5h-5"/></svg></span><span class="rl"> Segarkan</span></button></div><button class="btn" id="qcb" title="Tampilkan kode QR dan bagikan link QC Inspector MSB"><span class="e">🔍</span> QC Inspector<span class="ms"> MSB</span></button><button class="btn gh" id="lo">🚪 Keluar</button></div><div class="ck"><b class="cdt"></b><small class="ctm"></small></div><div class="uc"><i id="ui"></i><div><b id="un2"></b><small id="ur"></small></div></div></header><section id="ct"></section></main></div>
+<main><header class="top"><button class="tg" id="mb" title="Sembunyikan / tampilkan menu" aria-label="Menu"><i></i><i></i><i></i></button><h2 id="tt"></h2><span class="gb" id="gb" hidden>👁️<span class="rl"> Hanya lihat</span></span><div class="ta"><div class="rfw"><small id="rfs"></small><button class="btn gh" id="rf" title="Segarkan semua data (otomatis tiap 30 menit)"><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.5-4.2L3 9"/><path d="M3 4v5h5"/><path d="M4 13a8 8 0 0 0 14.5 4.2L21 15"/><path d="M21 20v-5h-5"/></svg></span><span class="rl"> Segarkan</span></button></div><button class="btn" id="qcb" title="Tampilkan kode QR dan bagikan link QC Inspector MSB"><span class="e">🔍</span> QC Inspector<span class="qcm"> MSB</span></button><button class="btn gh" id="lo">🚪 Keluar</button></div><div class="ck"><b class="cdt"></b><small class="ctm"></small></div><div class="uc"><i id="ui"></i><div><b id="un2"></b><small id="ur"></small></div></div></header><section id="ct"></section></main></div>
 <div id="sbk"></div><nav id="bn" aria-label="Navigasi cepat"><button type="button" data-g="dash"><i>📊</i><span>Dashboard</span></button><button type="button" data-g="so"><i>🧾</i><span>Sales Order</span></button><button type="button" data-g="insp"><i>🔍</i><span>Inspeksi</span></button><button type="button" data-g="menu"><i>☰</i><span>Menu</span></button></nav><div id="tp"></div><div id="ts"></div>
 <script>
 /* iframe: tandai mode embed & sediakan sessionStorage cadangan bila diblokir browser */
@@ -776,4 +784,4 @@ $('#bn').onclick=e=>{const b=e.target.closest('button');if(!b)return;const g=b.d
 start();
 </script>
 <!-- report v3: menimpa rpt, rpt0, lkpRep, lkpLoad, lkpHtml di atas -->
-<script src="report.js?v=3.2"></script></body></html>
+<script src="report.js?v=3.3"></script></body></html>
