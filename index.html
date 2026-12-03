@@ -774,4 +774,6 @@ $('#qcb').onclick=qcOpen;
 function bnOn(k){const g=S&&S.mods&&S.mods[k]&&S.mods[k].g;document.querySelectorAll('#bn button').forEach(b=>b.classList.toggle('on',b.dataset.g===k||(b.dataset.g==='insp'&&g==='Inspeksi')))}
 $('#bn').onclick=e=>{const b=e.target.closest('button');if(!b)return;const g=b.dataset.g;if(g==='dash'||g==='so'){go(g);return}sbo(1);if(g==='insp')document.querySelectorAll('#nv .gp').forEach(x=>x.classList.toggle('cl',x.dataset.g!=='Inspeksi'))};
 start();
-</script></body></html>
+</script>
+<!-- report v3: menimpa rpt, rpt0, lkpRep, lkpLoad, lkpHtml di atas -->
+<script src="report.js"></script></body></html>
