@@ -12,6 +12,9 @@
          (b) Rekap tahunan: halaman "Lampiran foto temuan" (galeri 9 foto per halaman A4, nomor urut sama dengan tabel rincian),
              tabel rincian kembali ringkas (kolom jumlah foto) dan tidak lagi terpotong di sisi kanan;
          (c) index.html memuat report.js?v=3.2 agar browser / GitHub Pages tidak memakai file lama dari cache.
+   v3.3: (a) Laporan LKP (bulanan & rekap tahunan) TANPA approval: blok "Disetujui oleh" dan kolom "Approval QC Engineer" dihapus,
+             tersisa blok "Dibuat oleh" (akun yang login). Report per dokumen LKP / NCR tidak berubah;
+         (b) keterangan status di toolbar Laporan LKP diganti chip ringkas (jumlah LKP dan foto) + indikator memuat.
 
    PEMASANGAN: file ini berdiri sendiri (dibungkus IIFE), tidak membuat nama global baru selain fungsi yang di-ekspor di akhir file.
    Cukup muat file ini lewat tag script (src="report.js") SETELAH script utama di index.html, tepat sebelum penutup body.
@@ -21,8 +24,8 @@
      - PELAPOR      = akun yang login saat NCR/LKP dibuat (kolom "Dilaporkan_Oleh"), yaitu QC Inspector. TIDAK PERNAH diambil dari kolom PIC.
      - PIC PRODUKSI = kolom "PIC" (diimpor dari LKP) = penindak lanjut di produksi.
      - APPROVAL     = akun QC Engineer. Per dokumen: catatan sheet Approval (level Engineer). Bila belum menyetujui, tetap tampil akun
-                      QC Engineer dari sheet Login dengan status "menunggu" (tanpa QR palsu). Laporan periodik: QR muncul hanya bila
-                      QC Engineer itu sendiri yang membuka / mencetak.
+                      QC Engineer dari sheet Login dengan status "menunggu" (tanpa QR palsu). Laporan periodik LKP (bulanan / tahunan)
+                      tidak memakai approval sama sekali.
    Bergantung pada helper index.html: esc, $, api, busy, idle, toast, tp, S, U, T, cur, LOGO, API, BLS, BLN, fd, now, nowJ,
    chip, dt, dtk, hd, rid, asig, fnv, nz, sigBy, bcSVG, qrURL, fsrc.
    ===================================================================================================== */
@@ -242,14 +245,10 @@ table.lt.rk td{padding:4px 5px}table.lt.rk th{padding:5px 5px}.lt .nf{display:in
   const rMc = t => { const s = esc((t + '   ').repeat(3)), id = 'mcp' + (++mcN); return `<svg class="mc" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="${id}" width="380" height="7" patternUnits="userSpaceOnUse"><text x="0" y="5.6" font-family="Arial,sans-serif" font-size="5" font-weight="700" fill="#2f5bff" fill-opacity=".38" textLength="376" lengthAdjust="spacingAndGlyphs">${s}</text></pattern></defs><rect width="100%" height="7" fill="url(#${id})"/></svg>` },
     rFt = (id, vn, pg) => `${rMc(id + ' · ' + S.co)}<div class="ft"><span>Dicetak ${esc(now())} oleh ${esc(U.name)} · sistem ERP QC</span><span>Dokumen elektronik, sah tanpa tanda tangan basah. Tiap QR memiliki No. Auth sendiri.</span>${pg ? `<span class="pn">${esc(pg)}</span>` : ''}${vn && vn.length ? `<img alt="Verifikasi" style="width:42px;height:42px" src="${qrURL(API + '?fn=verify&no=' + encodeURIComponent(vn.join(',')), 300)}">` : ''}</div>`,
     rDoc = (ttl, cls, body, multi) => `<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">${rFont}<title>${esc(ttl)}</title><style>${RCSS}</style></head><body>${multi ? body : `<div class="pg ${cls}">${body}</div>`}</body></html>`,
-    // blok pengesahan laporan periodik: Dibuat oleh = akun yang login; Disetujui oleh = akun QC Engineer
+    // blok tanda tangan laporan periodik LKP (bulanan & rekap tahunan): hanya "Dibuat oleh" = akun yang login. Tanpa approval.
     rSumSg = docNo => {
-      const eng = rEng(), mine = U.sig || ((S.sig || {})[U.name] || [])[0] || '', au = n => 'DOC-' + fnv(docNo + '|' + n + '|' + nowJ());
-      const a = rSg('Dibuat oleh', U.name, U.jabatan || U.role || 'Pengguna', mine, au(U.name), now(), 'Link tanda tangan belum diisi di sheet Login');
-      const b = !eng ? rSg('Disetujui oleh', '', 'Quality Control Engineer', '', '', '', 'Akun QC Engineer belum ada di sheet Login')
-        : eng.me ? rSg('Disetujui oleh', eng.n, eng.j, eng.l, au(eng.n), now(), 'Link tanda tangan belum diisi di sheet Login')
-          : rSg('Disetujui oleh', eng.n, eng.j, '', '', '', 'Menunggu tanda tangan QC Engineer');
-      return `<div class="sgs" style="--n:2">${a}${b}</div>`
+      const mine = U.sig || ((S.sig || {})[U.name] || [])[0] || '', au = n => 'DOC-' + fnv(docNo + '|' + n + '|' + nowJ());
+      return `<div class="sgs" style="--n:2">${rSg('Dibuat oleh', U.name, U.jabatan || U.role || 'Pengguna', mine, au(U.name), now(), 'Link tanda tangan belum diisi di sheet Login')}</div>`
     },
     // jendela pratinjau report (iframe) + tombol cetak
     rOpen = (html, o) => {
@@ -391,7 +390,7 @@ ${rFt(id, vn)}`;
   let LK = { ph: {}, m: 'm' };
   function lkpRep() {
     cur = 'lkprep'; LK = { ph: {}, m: (LK && LK.m) || 'm' };
-    $('#ct').innerHTML = `<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;background:#fff;padding:10px 14px;border-radius:14px;border:1px solid var(--line)"><div class="seg" id="lpmd" style="margin:0;min-width:230px"><button type="button" data-m="m">Bulanan</button><button type="button" data-m="y">Rekap tahunan</button></div><input type="month" id="lpm" value="${nowJ().slice(0, 7)}" style="padding:8px 10px;border-radius:10px;border:1.5px solid var(--line)"><select id="lpy" style="padding:8px 10px;border-radius:10px;border:1.5px solid var(--line)"></select><button class="btn gh" id="lpx" disabled>⬇ Export PDF A4</button><small id="lps" style="color:var(--mut)">Memuat…</small></div><iframe id="lpf" title="Pratinjau laporan LKP" style="width:100%;height:80vh;border:1px solid var(--line);border-radius:14px;margin-top:12px;background:#dfe5f2"></iframe>`;
+    $('#ct').innerHTML = `<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;background:#fff;padding:10px 14px;border-radius:14px;border:1px solid var(--line)"><div class="seg" id="lpmd" style="margin:0;min-width:230px"><button type="button" data-m="m">Bulanan</button><button type="button" data-m="y">Rekap tahunan</button></div><input type="month" id="lpm" value="${nowJ().slice(0, 7)}" style="padding:8px 10px;border-radius:10px;border:1.5px solid var(--line)"><select id="lpy" style="padding:8px 10px;border-radius:10px;border:1.5px solid var(--line)"></select><button class="btn gh" id="lpx" disabled>⬇ Export PDF A4</button><span id="lps" class="lps ld">Memuat data…</span></div><iframe id="lpf" title="Pratinjau laporan LKP" style="width:100%;height:80vh;border:1px solid var(--line);border-radius:14px;margin-top:12px;background:#dfe5f2"></iframe>`;
     const setM = m => { LK.m = m; $('#lpmd').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.m === m)); $('#lpm').hidden = m !== 'm'; $('#lpy').hidden = m !== 'y' };
     $('#lpmd').onclick = e => { const b = e.target.closest('button'); if (b && b.dataset.m !== LK.m) { setM(b.dataset.m); lkpLoad() } };
     $('#lpm').onchange = () => lkpLoad(); $('#lpy').onchange = () => lkpLoad();
@@ -399,17 +398,20 @@ ${rFt(id, vn)}`;
     setM(LK.m); lkpLoad(1)
   }
   // muat foto pertama tiap LKP yang punya foto (nf > 0) ke cache LK.ph[No_NCR], w permintaan paralel; berhenti bila pengguna sudah pindah tampilan (n berubah)
+  // keterangan status di toolbar Laporan LKP: lpSt = memuat / galat (teks), lpOk = ringkasan jumlah (chip)
+  function lpSt(s, k, t) { s.className = 'lps ' + k; s.textContent = t }
+  function lpOk(s, a) { s.className = 'lps'; s.innerHTML = a.map(([n, l]) => `<span class="lpc"><b>${n}</b>${l}</span>`).join('') }
   async function loadPh(rows, n, s, w) {
     const todo = rows.filter(r => +r.nf > 0 && !(r.id in LK.ph)); let i = 0, d = 0;
-    const run = async () => { while (i < todo.length && n === lkpLoad.n) { const r = todo[i++]; try { LK.ph[r.id] = ((await api('foto', { m: 'ncr', id: r.id })).fotos || [])[0] || '' } catch (e) { } s.textContent = 'Memuat foto ' + (++d) + '/' + todo.length + '…' } };
+    const run = async () => { while (i < todo.length && n === lkpLoad.n) { const r = todo[i++]; try { LK.ph[r.id] = ((await api('foto', { m: 'ncr', id: r.id })).fotos || [])[0] || '' } catch (e) { } lpSt(s, 'ld', 'Memuat foto ' + (++d) + '/' + todo.length) } };
     await Promise.all(Array.from({ length: Math.min(w, todo.length) }, run))
   }
   async function lkpLoad(first) {
     const s = $('#lps'), n = lkpLoad.n = (lkpLoad.n || 0) + 1; if (!s) return;
-    $('#lpx').disabled = true; s.textContent = 'Memuat data NCR…';
+    $('#lpx').disabled = true; lpSt(s, 'ld', 'Memuat data…');
     try {
       const D = LK.d || (LK.d = await api('list', { m: 'ncr', all: 1 }));
-      if (!rEng() && !LK.sg) { LK.sg = 1; try { const m = await api('sigs'); if (m) S.sig = m } catch (e) { } } // akun QC Engineer dibaca dari sheet Login
+      if (!LK.sg && !Object.keys(S.sig || {}).length) { LK.sg = 1; try { const m = await api('sigs'); if (m) S.sig = m } catch (e) { } } // tanda tangan pembuat laporan dibaca dari sheet Login
       const all = D.rows.map(r => rRec(r, D.headers)).filter(x => x.id && rD(x.tgl) != null), cy = +nowJ().slice(0, 4), yl = $('#lpy');
       if (!yl.options.length) {
         const ys = [...new Set(all.map(x => +x.tgl.slice(0, 4)).concat(cy))].sort((a, b) => b - a), has = y => all.some(x => +x.tgl.slice(0, 4) === y);
@@ -418,21 +420,21 @@ ${rFt(id, vn)}`;
       if (LK.m === 'y') {
         const y = +yl.value, ry = all.filter(x => +x.tgl.slice(0, 4) === y);
         await loadPh(ry, n, s, 6); if (n !== lkpLoad.n) return; // foto ikut dimuat; hasilnya di-cache, jadi membuka rekap yang sama lagi langsung tampil
-        $('#lpf').srcdoc = rekapHTML(D, y, LK.ph); s.textContent = 'Rekap tren LKP tahun ' + y + ' · ' + ry.length + ' LKP · ' + ry.filter(x => LK.ph[x.id]).length + ' foto · pratinjau di bawah'; $('#lpx').disabled = false; return
+        $('#lpf').srcdoc = rekapHTML(D, y, LK.ph); lpOk(s, [[ry.length, 'LKP'], [ry.filter(x => LK.ph[x.id]).length, 'foto']]); $('#lpx').disabled = false; return
       }
       const el = $('#lpm'); let p = el.value;
       if (first && all.length && !all.some(x => x.tgl.slice(0, 7) === p)) { p = all.map(x => x.tgl.slice(0, 7)).sort().pop(); el.value = p }
-      if (!el.value) { s.textContent = 'Pilih periode.'; return }
+      if (!el.value) { lpSt(s, 'er', 'Pilih periode.'); return }
       const rows = all.filter(x => x.tgl.slice(0, 7) === p).sort((a, b) => a.tgl.localeCompare(b.tgl) || a.rn - b.rn);
       await loadPh(rows, n, s, 4); if (n !== lkpLoad.n) return; rows.forEach(r => { r.ph = LK.ph[r.id] || '' });
-      $('#lpf').srcdoc = lkpHtml(p, rows, D); s.textContent = rows.length + ' NCR pada periode ini · pratinjau di bawah'; $('#lpx').disabled = false
-    } catch (e) { s.textContent = e.message }
+      $('#lpf').srcdoc = lkpHtml(p, rows, D); lpOk(s, [[rows.length, 'LKP'], [rows.filter(r => r.ph).length, 'foto']]); $('#lpx').disabled = false
+    } catch (e) { lpSt(s, 'er', e.message) }
   }
-  // Halaman 1 = ringkasan + SATU grafik (tren setahun, bulan terpilih disorot) + tabel rincian per jenis (angka, bukan grafik kedua) + pelapor / PIC + pengesahan
+  // Halaman 1 = ringkasan + SATU grafik (tren setahun, bulan terpilih disorot) + tabel rincian per jenis (angka, bukan grafik kedua) + pelapor / PIC + pembuat laporan
   function lkpHtml(p, rows, D) {
     const [y, m] = p.split('-'), bl = BLN[+m - 1], ttl = 'Laporan LKP Fabrikasi ' + bl + ' ' + y, doc = 'LKP-' + y + '-' + m, tot = rows.length, PER = 5, np = 1 + Math.max(1, Math.ceil(tot / PER)), today = rD(nowJ()),
       allR = ((D && D.rows) || []).map(r => rRec(r, D.headers)).filter(x => x.id && rD(x.tgl) != null),
-      cats = rCats(allR.length ? allR.filter(x => x.tgl.slice(0, 4) === y) : rows), ci = k => cats.findIndex(c => c.k === k), st = rStat(rows, today), ap = (D && D.ap) || {},
+      cats = rCats(allR.length ? allR.filter(x => x.tgl.slice(0, 4) === y) : rows), ci = k => cats.findIndex(c => c.k === k), st = rStat(rows, today),
       Y = rMonths(allR.length ? allR : rows, +y, cats), hi = +m - 1,
       ct = cats.map(c => rows.filter(r => rCat(r) === c.k).length), mx = Math.max(0, ...ct), ti = ct.indexOf(mx),
       sv = ['crit', 'maj', 'min'].map(c => [SVN[c], rows.filter(r => rSev(r.sev) === c).length, SVC[c]]), un = rows.filter(r => rSev(r.sev) === 'na').length,
@@ -449,9 +451,9 @@ ${rSumSg(doc)}${rFt(doc, [], '1 / ' + np)}</section>`;
     for (let n = 0; n < np - 1; n++) {
       const c = rows.slice(n * PER, n * PER + PER);
       pg += `<section class="pg s-na">${rHdr(ttl, 'Lampiran · rincian temuan ketidaksesuaian', bl + ' ' + y)}<div class="its">${c.length ? c.map((r, i) => {
-        const k = Math.max(0, ci(rCat(r))), cc = cats[k] ? cats[k].c : CATN, E = (ap[r.id] || {}).E, okE = !!E && E[0] === 'Disetujui', sk = rSev(r.sev), im = r.ph ? fsrc(r.ph) : '', eg = rEng();
+        const k = Math.max(0, ci(rCat(r))), cc = cats[k] ? cats[k].c : CATN, sk = rSev(r.sev), im = r.ph ? fsrc(r.ph) : '';
         return `<div class="it" style="--c:${cc}"><div class="ph">${im ? `<img src="${im}" alt="">` : 'Tanpa foto'}</div><div><div class="tp"><i class="no">${n * PER + i + 1}</i><b>${esc(r.id)}</b><span>${esc(rFl(r.tgl))}</span></div><div class="tp" style="margin-top:5px">${rCh(rCat(r) === 'Tanpa kategori' ? rCat(r) : cats[k].s, 'nn')}${r.sev ? rSvCh(r.sev, sk) : ''}${r.st ? rCh(r.st, rStC(r)) : ''}</div><p>${esc(r.desc || '—')}</p><div class="mm"><b>${esc([r.pid, r.sn].filter(Boolean).join(' · ') || '—')}</b> · ${esc((r.src || '').replace(/ Inspection$/, '') || '—')}${r.disp ? ' · ' + esc(r.disp) : ''}</div></div>
-<div class="pe"><div><small>Dilaporkan oleh (QC)</small><b${r.by ? '' : ' class="nm"'}>${esc(r.by || 'Belum tercatat')}</b></div><div><small>PIC Produksi</small><b${r.pic ? '' : ' class="nm"'}>${esc(r.pic || '—')}</b></div><div><small>Approval QC Engineer</small><b${okE ? '' : ' class="nm"'}>${okE ? esc(E[1]) : E && E[0] === 'Ditolak' ? 'Ditolak' : eg ? esc(eg.n) + ' · menunggu' : 'Menunggu'}</b></div></div></div>`
+<div class="pe"><div><small>Dilaporkan oleh (QC)</small><b${r.by ? '' : ' class="nm"'}>${esc(r.by || 'Belum tercatat')}</b></div><div><small>PIC Produksi</small><b${r.pic ? '' : ' class="nm"'}>${esc(r.pic || '—')}</b></div></div></div>`
       }).join('') : '<div class="emp">Belum ada NCR pada periode ini</div>'}</div><div style="margin-top:auto">${rFt(doc, [], (n + 2) + ' / ' + np)}</div></section>`
     }
     return rDoc(ttl, '', pg, 1)
